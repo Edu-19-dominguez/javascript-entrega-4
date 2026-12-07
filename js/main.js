@@ -1,68 +1,113 @@
 const peliculas = ["Titanic", "Avatar", "Shrek", "Cars", "Toy Story"];
 
 function mostrarPeliculas() {
+    console.log("== CATÁLOGO DE PELÍCULAS ==");
+
     for (const pelicula of peliculas) {
-        console.log("Película: " + pelicula);
+        console.log(pelicula);
+    }
+}
+
+function agregarAlFinal() {
+    let pelicula = prompt("Ingrese una película:");
+    peliculas.push(pelicula);
+
+    console.log("Película agregada al final.");
+}
+
+function agregarAlInicio() {
+    let pelicula = prompt("Ingrese una película:");
+    peliculas.unshift(pelicula);
+
+    console.log("Película agregada al inicio.");
+}
+
+function eliminarPelicula() {
+    let pelicula = prompt("Ingrese la película que desea eliminar:");
+
+    let indice = peliculas.indexOf(pelicula);
+
+    if (indice !== -1) {
+        peliculas.splice(indice, 1);
+        console.log("Película eliminada correctamente.");
+    } else {
+        console.log("La película no existe en el catálogo.");
+    }
+}
+
+function buscarPelicula() {
+    let pelicula = prompt("Ingrese la película que desea buscar:");
+
+    if (peliculas.includes(pelicula)) {
+        console.log("La película existe.");
+        console.log("Posición: " + peliculas.indexOf(pelicula));
+    } else {
+        console.log("La película no existe.");
+    }
+}
+
+function reemplazarPelicula() {
+    let pelicula = prompt("Ingrese la película que desea reemplazar:");
+
+    let indice = peliculas.indexOf(pelicula);
+
+    if (indice !== -1) {
+        let nuevaPelicula = prompt("Ingrese la nueva película:");
+
+        peliculas.splice(indice, 1, nuevaPelicula);
+
+        console.log("Película reemplazada correctamente.");
+    } else {
+        console.log("La película no existe en el catálogo.");
     }
 }
 
 let opcion = "";
 
-while (opcion != "7") {
+while (opcion !== "7") {
 
     opcion = prompt(
-        "1- Agregar al final\n" +
-        "2- Agregar al inicio\n" +
-        "3- Eliminar última película\n" +
-        "4- Buscar película\n" +
-        "5- Reemplazar película\n" +
-        "6- Mostrar películas\n" +
-        "7- Salir"
+        "== CATÁLOGO DE PELÍCULAS ==\n" +
+        "1 - Agregar película al final\n" +
+        "2 - Agregar película al inicio\n" +
+        "3 - Eliminar película\n" +
+        "4 - Buscar película\n" +
+        "5 - Reemplazar película\n" +
+        "6 - Mostrar catálogo\n" +
+        "7 - Salir"
     );
 
-    if (opcion == "1") {
+    switch (opcion) {
 
-        let pelicula = prompt("Ingrese una película:");
-        peliculas.push(pelicula);
+        case "1":
+            agregarAlFinal();
+            break;
 
-    } else if (opcion == "2") {
+        case "2":
+            agregarAlInicio();
+            break;
 
-        let pelicula = prompt("Ingrese una película:");
-        peliculas.unshift(pelicula);
+        case "3":
+            eliminarPelicula();
+            break;
 
-    } else if (opcion == "3") {
+        case "4":
+            buscarPelicula();
+            break;
 
-        let eliminada = peliculas.pop();
-        console.log("Se ha eliminado la película: " + eliminada);
+        case "5":
+            reemplazarPelicula();
+            break;
 
-    } else if (opcion == "4") {
+        case "6":
+            mostrarPeliculas();
+            break;
 
-        let buscada = prompt("Ingrese una película:");
+        case "7":
+            console.log("Fin del catálogo de películas.");
+            break;
 
-        if (peliculas.includes(buscada)) {
-
-            console.log("La película existe.");
-            console.log("Posición: " + peliculas.indexOf(buscada));
-
-        } else {
-
-            console.log("La película no existe.");
-
-        }
-
-    } else if (opcion == "5") {
-
-        let indice = Number(prompt("Ingrese el índice:"));
-        let nuevaPelicula = prompt("Ingrese la nueva película:");
-
-        peliculas.splice(indice, 1, nuevaPelicula);
-
-    } else if (opcion == "6") {
-
-        mostrarPeliculas();
-
+        default:
+            console.log("Opción inválida.");
     }
-
 }
-
-console.log("Fin del catalogo de peliculas.");
